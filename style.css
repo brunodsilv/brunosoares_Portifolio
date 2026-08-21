@@ -1,0 +1,340 @@
+/* definindo as cores nas variaveis pra ficar mais facil fazer o dark mode depois */
+:root {
+    --bg-color: #f8fafc;
+    --bg-alt: #ffffff;
+    --text-color: #334155;
+    --text-muted: #64748b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --nav-bg: rgba(255, 255, 255, 0.9);
+    --border-color: #e2e8f0;
+    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* cores do modo escuro, o JS altera o data-theme no body */
+[data-theme="dark"] {
+    --bg-color: #0f172a;
+    --bg-alt: #1e293b;
+    --text-color: #f8fafc;
+    --text-muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-hover: #60a5fa;
+    --nav-bg: rgba(15, 23, 42, 0.9);
+    --border-color: #334155;
+    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+}
+
+/* zerando as margens padroes do navegador e setando a fonte */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* pra rolagem da pagina ficar suave quando clica nos links do menu */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    line-height: 1.6;
+}
+
+/* padroes de texto e destaque */
+h1, h2, h3 { color: var(--text-color); }
+.highlight { color: var(--primary); }
+.bg-alt { background-color: var(--bg-alt); }
+
+/* menu de cima (header) fixado na tela */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: var(--nav-bg);
+    backdrop-filter: blur(10px); /* da um efeito meio vidro no fundo */
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--text-color);
+}
+.logo span { color: var(--primary); }
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--primary); }
+
+.nav-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+/* botoes da direita no header */
+#theme-toggle {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.mobile-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+/* estilos genericos dos botoes que vao espalhados pelo site */
+.btn-primary, .btn-social, .btn-outline {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: #fff;
+}
+.btn-primary:hover { background-color: var(--primary-hover); transform: translateY(-2px); }
+
+.btn-social {
+    background-color: var(--bg-alt);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+.btn-social:hover { border-color: var(--primary); color: var(--primary); }
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+}
+.btn-outline:hover { background: var(--primary); color: #fff; }
+
+.w-100 { width: 100%; }
+
+/* espacamento padrao das sessoes do site */
+.section {
+    padding: 100px 20px 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+.section-header h2 { font-size: 2.2rem; }
+.linha-decorativa {
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary);
+    margin: 10px auto;
+    border-radius: 2px;
+}
+
+/* area principal (hero) logo de cara */
+.hero-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 120px 20px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 90vh;
+    gap: 40px;
+}
+
+.hero-content { flex: 1; }
+.hero-content h1 { font-size: 3rem; margin-bottom: 10px; line-height: 1.2; }
+.hero-content h2 { font-size: 1.5rem; color: var(--text-muted); margin-bottom: 20px; }
+.hero-content p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 30px; }
+
+.social-links { display: flex; gap: 15px; flex-wrap: wrap; }
+
+/* estilizacao da minha foto redondinha */
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.image-frame {
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    border: 8px solid var(--bg-alt);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    background-color: var(--border-color); /* se a imagem quebrar fica um fundo padrao */
+}
+
+.image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* grid dos cards da formacao */
+.formacao-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.card-formacao {
+    background-color: var(--bg-alt);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-color);
+    text-align: center;
+    transition: transform 0.3s;
+}
+.card-formacao:hover { transform: translateY(-5px); }
+.card-formacao .icon { font-size: 2.5rem; margin-bottom: 15px; }
+
+.skills-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 15px;
+}
+.skills-tags span {
+    background-color: var(--bg-color);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    border: 1px solid var(--border-color);
+}
+
+/* cards dos projetos do portfolio */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.card-projeto {
+    background-color: var(--bg-color);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s;
+}
+.card-projeto:hover { transform: translateY(-10px); }
+
+/* fundos coloridos imitando as capas dos projetos */
+.projeto-img { height: 200px; width: 100%; }
+.projeto-1 { background: linear-gradient(45deg, #10b981, #047857); }
+.projeto-2 { background: linear-gradient(45deg, #3b82f6, #1d4ed8); }
+.projeto-3 { background: linear-gradient(45deg, #8b5cf6, #6d28d9); }
+
+.projeto-info { padding: 25px; }
+.projeto-info h3 { margin-bottom: 10px; }
+.projeto-info p { color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem; }
+
+/* layout da area de contato */
+.contato-container {
+    display: flex;
+    gap: 50px;
+    background-color: var(--bg-alt);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+}
+
+.contato-info { flex: 1; }
+.contato-info h3 { margin-bottom: 15px; }
+.contato-info p { color: var(--text-muted); margin-bottom: 10px; }
+
+.form-estilizado { flex: 1; }
+.input-group { margin-bottom: 20px; }
+.input-group input, .input-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+.input-group input:focus, .input-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background-color: var(--bg-alt);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+}
+
+/* media query pra celular */
+@media (max-width: 860px) {
+    .hero-section {
+        flex-direction: column-reverse; /* joga a foto pra cima do texto */
+        text-align: center;
+        padding-top: 100px;
+    }
+    .social-links { justify-content: center; }
+    .image-frame { width: 250px; height: 250px; }
+    .contato-container { flex-direction: column; }
+    
+    /* esconde os links normais e prepara pro menu hamburguer */
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: var(--nav-bg);
+        padding: 20px 0;
+        border-bottom: 1px solid var(--border-color);
+        box-shadow: var(--card-shadow);
+    }
+    .nav-links.active { display: flex; } /* classe ativada via javascript */
+    .mobile-btn { display: block; } /* mostra o icone de hamburguer */
+}
